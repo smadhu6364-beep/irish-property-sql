@@ -31,4 +31,4 @@ JOIN latest
 JOIN county_year AS prev
   ON prev.county = cur.county
  AND prev.sale_year = latest.latest_year - 5
-ORDER BY price_rank;
+ORDER BY price_rank, cur.county;  -- county breaks ties (equal medians) so output order is stable
